@@ -1,5 +1,3 @@
-@import url("https://fonts.cdnfonts.com/css/amazon-ember");
-
 * {
   box-sizing: border-box;
   margin: 0;
@@ -162,11 +160,28 @@ a {
 
 .cart-box {
   gap: 3px;
+  position: relative;
 }
 
 .cart-box img {
   width: 42px;
   filter: invert(1);
+}
+
+.cart-count {
+  position: absolute;
+  top: 3px;
+  left: 24px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 50%;
+  background-color: #f08804;
+  color: #111;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
 }
 
 .secondary-header {
@@ -284,6 +299,7 @@ a {
   gap: 18px;
   overflow-x: auto;
   padding-bottom: 8px;
+  scroll-behavior: smooth;
 }
 
 .horizontal-products img {
@@ -444,6 +460,224 @@ footer {
   color: #aaa;
 }
 
+.app-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.app-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.app-overlay.show-modal,
+.app-overlay.show-menu {
+  pointer-events: auto;
+}
+
+.app-overlay.show-modal::before,
+.app-overlay.show-menu::before {
+  opacity: 1;
+}
+
+.modal {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(460px, calc(100% - 32px));
+  transform: translate(-50%, -48%);
+  background-color: #fff;
+  border-radius: 8px;
+  padding: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.app-overlay.show-modal .modal {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -50%);
+}
+
+.modal h2 {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.modal-close,
+.icon-button {
+  border: 0;
+  background-color: transparent;
+  cursor: pointer;
+  font-size: 28px;
+  line-height: 1;
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+}
+
+.modal-subtitle {
+  color: #565959;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.dialog-form {
+  display: grid;
+  gap: 14px;
+}
+
+.dialog-form label {
+  display: grid;
+  gap: 6px;
+  color: #111;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dialog-form input,
+.dialog-form select {
+  width: 100%;
+  border: 1px solid #888c8c;
+  border-radius: 4px;
+  padding: 10px 12px;
+  font: inherit;
+}
+
+.dialog-form button,
+.result-list button {
+  border: 0;
+  border-radius: 20px;
+  background-color: #ffd814;
+  color: #111;
+  padding: 10px 18px;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dialog-form button:hover,
+.result-list button:hover {
+  background-color: #f7ca00;
+}
+
+.result-list {
+  display: grid;
+  gap: 8px;
+}
+
+.result-list button {
+  border-radius: 4px;
+  text-align: left;
+  background-color: #f7fafa;
+  border: 1px solid #d5d9d9;
+}
+
+.side-menu {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: min(360px, 88vw);
+  height: 100%;
+  background-color: #fff;
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+  overflow-y: auto;
+}
+
+.app-overlay.show-menu .side-menu {
+  transform: translateX(0);
+}
+
+.side-menu-header {
+  min-height: 56px;
+  background-color: #232f3e;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  font-size: 19px;
+}
+
+.side-menu-header .icon-button {
+  color: #fff;
+}
+
+.side-menu nav {
+  padding: 18px 0;
+}
+
+.side-menu h3 {
+  padding: 12px 24px 8px;
+  font-size: 18px;
+}
+
+.side-menu a {
+  display: block;
+  color: #111;
+  padding: 12px 24px;
+  font-size: 15px;
+}
+
+.side-menu a:hover {
+  background-color: #eaeded;
+}
+
+.toast {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 30;
+  max-width: min(360px, calc(100% - 36px));
+  background-color: #131921;
+  color: #fff;
+  padding: 14px 18px;
+  border-radius: 6px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.scroll-controls {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.scroll-controls button {
+  width: 36px;
+  height: 36px;
+  border: 1px solid #d5d9d9;
+  border-radius: 50%;
+  background-color: #fff;
+  cursor: pointer;
+  font-size: 24px;
+  line-height: 1;
+}
+
+.scroll-controls button:hover {
+  background-color: #f7fafa;
+}
+
 @media (max-width: 1100px) {
   .top-header {
     flex-wrap: wrap;
@@ -532,5 +766,10 @@ footer {
 
   .footer-links {
     grid-template-columns: 1fr;
+  }
+
+  .toast {
+    right: 12px;
+    bottom: 12px;
   }
 }
